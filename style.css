@@ -4,6 +4,40 @@
   box-sizing: border-box;
 }
 
+/* ANIMATIONS */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+} 
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 body {
   font-family: Georgia, serif;
   color: #222;
@@ -32,6 +66,8 @@ body {
   text-decoration: none;
   margin-left: 30px;
   font-size: 16px;
+  transition: color 0.3s ease;
+  position: relative;
 }
 
 .nav-links a:hover {
@@ -50,12 +86,15 @@ body {
   font-size: 56px;
   color: #df9712;
   margin-bottom: 20px;
+  animation: fadeInDown 1s ease forwards;
 }
 
 .hero p {
   font-size: 20px;
   color: #ccc;
   margin-bottom: 40px;
+  animation:fadeInUp 1s ease 1s ease 0.3s forwards;
+  opacity: 0;
 }
 
 .cta-btn {
@@ -67,6 +106,8 @@ body {
   font-weight: bold;
   cursor: pointer;
   letter-spacing: 1px;
+  animation: pulse 2s infinite;
+  transition: background-color 0.3s ease;
 }
 
 .cta-btn:hover {
@@ -118,6 +159,11 @@ body {
   padding: 40px 30px;
   width: 220px;
   border-bottom: 4px solid #df9712;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
 }
 
 .service-card h3 {
@@ -166,4 +212,51 @@ footer {
   text-align: center;
   padding: 20px;
   font-size: 14px;
+}
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #c8a96e;
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
 }
